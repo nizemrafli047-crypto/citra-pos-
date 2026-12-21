@@ -1,0 +1,8 @@
+{
+  "name": "Citra Pos",
+  "description": "Aplikasi kasir Racing POS Citra Abadi dengan dukungan offline lokal, sinkronisasi cloud otomatis, ekspor Excel, laporan bulanan, dan pemantauan jarak jauh.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

@@ -1,0 +1,307 @@
+{
+  "entities": {
+    "StoreProfile": {
+      "title": "StoreProfile",
+      "description": "Profil dan logo toko Citra Abadi",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "description": "Nama toko" },
+        "address": { "type": "string", "description": "Alamat toko" },
+        "phone": { "type": "string", "description": "Nomor telepon atau WhatsApp toko" },
+        "footer": { "type": "string", "description": "Catatan kaki struk" },
+        "logo": { "type": "string", "description": "Data URI / Base64 logo terkompresi" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp" }
+      },
+      "required": ["name", "address", "phone", "footer", "logo", "createdAt", "updatedAt"]
+    },
+    "AppSettings": {
+      "title": "AppSettings",
+      "description": "Pengaturan aplikasi kasir",
+      "type": "object",
+      "properties": {
+        "taxRate": { "type": "number", "description": "Persentase PPN default" },
+        "discountEnabled": { "type": "boolean" },
+        "creditEnabled": { "type": "boolean" },
+        "wholesaleEnabled": { "type": "boolean" },
+        "autoPrint": { "type": "boolean" },
+        "printFormat": { "type": "string", "enum": ["r58", "r80", "rA5", "rA4", "rF4"] },
+        "criticalThreshold": { "type": "integer" },
+        "beep": { "type": "boolean" },
+        "autoMonthlyReport": { "type": "boolean" },
+        "lastAutoReportMonth": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["taxRate", "discountEnabled", "creditEnabled", "wholesaleEnabled", "autoPrint", "printFormat", "criticalThreshold", "beep", "autoMonthlyReport", "lastAutoReportMonth", "createdAt", "updatedAt"]
+    },
+    "Category": {
+      "title": "Category",
+      "description": "Kategori produk",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "createdAt", "updatedAt"]
+    },
+    "StaffUser": {
+      "title": "StaffUser",
+      "description": "Akun staf kasir/admin untuk kunci shift PIN lokal",
+      "type": "object",
+      "properties": {
+        "username": { "type": "string" },
+        "name": { "type": "string" },
+        "pinHash": { "type": "string", "description": "SHA-256 hash dari PIN 6 digit" },
+        "role": { "type": "string", "enum": ["admin", "kasir"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["username", "name", "pinHash", "role", "createdAt", "updatedAt"]
+    },
+    "Product": {
+      "title": "Product",
+      "description": "Data barang dagangan & harga grosir",
+      "type": "object",
+      "properties": {
+        "sku": { "type": "string" },
+        "name": { "type": "string" },
+        "cat": { "type": "string" },
+        "image": { "type": "string" },
+        "buyPrice": { "type": "integer" },
+        "prevBuyPrice": { "type": "integer" },
+        "buyChangedAt": { "type": "integer" },
+        "sellPrice": { "type": "integer" },
+        "wholesalePrice": { "type": "integer" },
+        "wholesaleMin": { "type": "integer" },
+        "stock": { "type": "integer" },
+        "rack": { "type": "string" },
+        "supplier": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["sku", "name", "cat", "image", "buyPrice", "prevBuyPrice", "buyChangedAt", "sellPrice", "wholesalePrice", "wholesaleMin", "stock", "rack", "supplier", "createdAt", "updatedAt"]
+    },
+    "Transaction": {
+      "title": "Transaction",
+      "description": "Catatan transaksi penjualan",
+      "type": "object",
+      "properties": {
+        "txCode": { "type": "string" },
+        "datetimeIso": { "type": "string" },
+        "cashier": { "type": "string" },
+        "items": { "type": "array" },
+        "subtotal": { "type": "integer" },
+        "discount": { "type": "integer" },
+        "tax": { "type": "integer" },
+        "taxRate": { "type": "number" },
+        "total": { "type": "integer" },
+        "pay": { "type": "integer" },
+        "change": { "type": "integer" },
+        "method": { "type": "string", "enum": ["cash", "qris", "credit"] },
+        "customerName": { "type": "string" },
+        "customerId": { "type": "string" },
+        "printFormat": { "type": "string", "enum": ["r58", "r80", "rA5", "rA4", "rF4"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["txCode", "datetimeIso", "cashier", "items", "subtotal", "discount", "tax", "taxRate", "total", "pay", "change", "method", "customerName", "customerId", "printFormat", "createdAt", "updatedAt"]
+    },
+    "Receivable": {
+      "title": "Receivable",
+      "description": "Catatan piutang pelanggan",
+      "type": "object",
+      "properties": {
+        "customerName": { "type": "string" },
+        "amount": { "type": "integer" },
+        "txId": { "type": "string" },
+        "datetimeIso": { "type": "string" },
+        "paid": { "type": "boolean" },
+        "paidDateIso": { "type": "string" },
+        "note": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["customerName", "amount", "txId", "datetimeIso", "paid", "note", "createdAt", "updatedAt"]
+    },
+    "Settlement": {
+      "title": "Settlement",
+      "description": "Catatan setoran kas & operasional",
+      "type": "object",
+      "properties": {
+        "date": { "type": "string" },
+        "datetimeIso": { "type": "string" },
+        "cashier": { "type": "string" },
+        "expectedCash": { "type": "integer" },
+        "countedCash": { "type": "integer" },
+        "deposit": { "type": "integer" },
+        "opex": { "type": "integer" },
+        "difference": { "type": "integer" },
+        "remaining": { "type": "integer" },
+        "revenue": { "type": "integer" },
+        "modal": { "type": "integer" },
+        "netProfit": { "type": "integer" },
+        "note": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["date", "datetimeIso", "cashier", "expectedCash", "countedCash", "deposit", "opex", "difference", "remaining", "revenue", "modal", "netProfit", "note", "createdAt", "updatedAt"]
+    },
+    "Customer": {
+      "title": "Customer",
+      "description": "Data pelanggan",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "nip": { "type": "string" },
+        "phone": { "type": "string" },
+        "rek": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "nip", "phone", "rek", "createdAt", "updatedAt"]
+    },
+    "Supplier": {
+      "title": "Supplier",
+      "description": "Data suplayer distributor",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "phone": { "type": "string" },
+        "address": { "type": "string" },
+        "note": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "phone", "address", "note", "createdAt", "updatedAt"]
+    },
+    "StockIn": {
+      "title": "StockIn",
+      "description": "Log barang masuk dan perubahan harga beli",
+      "type": "object",
+      "properties": {
+        "datetimeIso": { "type": "string" },
+        "productId": { "type": "string" },
+        "sku": { "type": "string" },
+        "name": { "type": "string" },
+        "supplier": { "type": "string" },
+        "buyPrice": { "type": "integer" },
+        "prevBuyPrice": { "type": "integer" },
+        "qty": { "type": "integer" },
+        "status": { "type": "string", "enum": ["baru", "naik", "turun", "tetap"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["datetimeIso", "productId", "sku", "name", "supplier", "buyPrice", "prevBuyPrice", "qty", "status", "createdAt", "updatedAt"]
+    },
+    "MonthlyReport": {
+      "title": "MonthlyReport",
+      "description": "Arsip laporan bulanan otomatis/manual",
+      "type": "object",
+      "properties": {
+        "key": { "type": "string" },
+        "label": { "type": "string" },
+        "fromIso": { "type": "string" },
+        "toIso": { "type": "string" },
+        "generatedAtMillis": { "type": "integer" },
+        "omzet": { "type": "integer" },
+        "hpp": { "type": "integer" },
+        "gross": { "type": "integer" },
+        "opex": { "type": "integer" },
+        "net": { "type": "integer" },
+        "trx": { "type": "integer" },
+        "items": { "type": "integer" },
+        "avg": { "type": "integer" },
+        "deposit": { "type": "integer" },
+        "selisih": { "type": "integer" },
+        "newCredit": { "type": "integer" },
+        "paidCredit": { "type": "integer" },
+        "outstanding": { "type": "integer" },
+        "stockValue": { "type": "integer" },
+        "stockRetail": { "type": "integer" },
+        "kulakan": { "type": "integer" },
+        "masukCount": { "type": "integer" },
+        "disc": { "type": "integer" },
+        "tax": { "type": "integer" },
+        "byMethod": { "type": "object" },
+        "byCashier": { "type": "object" },
+        "top": { "type": "array" },
+        "cats": { "type": "array" },
+        "days": { "type": "array" },
+        "custs": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["key", "label", "fromIso", "toIso", "generatedAtMillis", "omzet", "hpp", "gross", "opex", "net", "trx", "items", "avg", "deposit", "selisih", "newCredit", "paidCredit", "outstanding", "stockValue", "stockRetail", "kulakan", "masukCount", "disc", "tax", "byMethod", "byCashier", "top", "cats", "days", "custs", "createdAt", "updatedAt"]
+    },
+    "SavedView": {
+      "title": "SavedView",
+      "description": "Filter tampilan produk yang disimpan",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "query": { "type": "string" },
+        "cat": { "type": "string" },
+        "sort": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "query", "cat", "sort", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}/storeProfile/{docId}": {
+      "schema": { "$ref": "#/entities/StoreProfile" },
+      "description": "Profil toko & logo milik user terautentikasi"
+    },
+    "/users/{userId}/appSettings/{docId}": {
+      "schema": { "$ref": "#/entities/AppSettings" },
+      "description": "Pengaturan aplikasi kasir milik user terautentikasi"
+    },
+    "/users/{userId}/categories/{catId}": {
+      "schema": { "$ref": "#/entities/Category" },
+      "description": "Kategori produk"
+    },
+    "/users/{userId}/staff/{staffId}": {
+      "schema": { "$ref": "#/entities/StaffUser" },
+      "description": "Staf kasir/admin untuk PIN lock lokal"
+    },
+    "/users/{userId}/products/{productId}": {
+      "schema": { "$ref": "#/entities/Product" },
+      "description": "Inventori produk"
+    },
+    "/users/{userId}/transactions/{txId}": {
+      "schema": { "$ref": "#/entities/Transaction" },
+      "description": "Riwayat transaksi penjualan"
+    },
+    "/users/{userId}/receivables/{recvId}": {
+      "schema": { "$ref": "#/entities/Receivable" },
+      "description": "Piutang pelanggan"
+    },
+    "/users/{userId}/settlements/{setlId}": {
+      "schema": { "$ref": "#/entities/Settlement" },
+      "description": "Setoran kas"
+    },
+    "/users/{userId}/customers/{custId}": {
+      "schema": { "$ref": "#/entities/Customer" },
+      "description": "Data pelanggan"
+    },
+    "/users/{userId}/suppliers/{supId}": {
+      "schema": { "$ref": "#/entities/Supplier" },
+      "description": "Data suplayer"
+    },
+    "/users/{userId}/stockIn/{stockInId}": {
+      "schema": { "$ref": "#/entities/StockIn" },
+      "description": "Riwayat barang masuk"
+    },
+    "/users/{userId}/reports/{reportId}": {
+      "schema": { "$ref": "#/entities/MonthlyReport" },
+      "description": "Arsip laporan bulanan"
+    },
+    "/users/{userId}/savedViews/{viewId}": {
+      "schema": { "$ref": "#/entities/SavedView" },
+      "description": "Filter tampilan tersimpan"
+    }
+  }
+}

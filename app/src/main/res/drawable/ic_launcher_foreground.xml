@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Racing POS orange rounded badge background accent -->
+    <path
+        android:fillColor="#FFFF6B00"
+        android:pathData="M34,26 L74,26 Q82,26 82,34 L82,74 Q82,82 74,82 L34,82 Q26,82 26,74 L26,34 Q26,26 34,26 Z" />
+    <!-- Dark inner receipt silhouette -->
+    <path
+        android:fillColor="#FF141A28"
+        android:pathData="M37,33 L71,33 Q74,33 74,36 L74,73 L69,69 L64,73 L59,69 L54,73 L49,69 L44,73 L39,69 L34,73 L34,36 Q34,33 37,33 Z" />
+    <!-- Neon cyan receipt lines -->
+    <path
+        android:fillColor="#FF00E5FF"
+        android:pathData="M41,41 L67,41 L67,44.5 L41,44.5 Z M41,49 L62,49 L62,52.5 L41,52.5 Z M41,57 L57,57 L57,60.5 L41,60.5 Z" />
+    <!-- Orange racing bolt/check accent -->
+    <path
+        android:fillColor="#FFFF8C1A"
+        android:pathData="M62,54 L68,54 L64.5,60 L69,60 L61,68 L63,62 L59,62 Z" />
+</vector>
